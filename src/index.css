@@ -1,0 +1,105 @@
+@font-face {
+    font-family: "Satoshi";
+    src: url("/src/fonts/Satoshi-Variable.ttf") format("truetype");
+    font-weight: 300 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --primary: #00A2EA;
+    --primary75: #40B9EF;
+    --primary50: #80D1F5;
+    --primary25: #BFE7F9;
+    --primary10: #E6F6FD;
+
+    --background: #FFFFFF;
+
+    --text-primary: #111111;
+    --text-secondary: #777777;
+
+    --stroke: #E6E6E6;
+
+    --spacing-0: 0px;
+    --spacing-50: 4px;
+    --spacing-100: 8px;
+    --spacing-200: 16px;
+    --spacing-400: 32px;
+    --spacing-500: 40px;
+    --spacing-600: 48px;
+    --spacing-800: 64px;
+    --spacing-1000: 80px;
+
+    --radius-none: 0px;
+    --radius-default: 8px;
+    --radius-card: 12px;
+    --radius-modal: 16px;
+    --radius-full: 9999px;
+
+
+    font-family: "Satoshi", Helvetica, Arial, sans-serif;
+    font-weight: 400;
+
+    color-scheme: light dark;
+    color: var(--text-primary);
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.bd {
+    border: 1px solid #000;
+}
+
+.light {
+    font-family: "Satoshi", sans-serif;
+    font-weight: 300;
+}
+
+.regular {
+    font-family: "Satoshi", sans-serif;
+    font-weight: 400;
+}
+
+.medium {
+    font-family: "Satoshi", sans-serif;
+    font-weight: 500;
+}
+
+.bold {
+    font-family: "Satoshi", sans-serif;
+    font-weight: 700;
+}
+
+.black {
+    font-family: "Satoshi", sans-serif;
+    font-weight: 900;
+}
+
+
+a {
+    color: #646cff;
+    text-decoration: inherit;
+}
+
+a:hover {
+    color: #535bf2;
+}
+
+body {
+    margin: 0;
+    display: flex;
+    place-items: center;
+    min-width: 320px;
+    min-height: 100vh;
+
+    font-size: 16px;
+}
+
+h1 {
+    font-size: 3em;
+    color: var(--text-primary);
+    font-weight: inherit;
+}
