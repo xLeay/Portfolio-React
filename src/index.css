@@ -14,6 +14,10 @@
     --primary10: #E6F6FD;
 
     --background: #FFFFFF;
+    --button: #111111;
+
+    --hover: #333333;
+    --hover2: #AAAAAA;
 
     --text-primary: #111111;
     --text-secondary: #777777;
@@ -49,6 +53,12 @@
     -moz-osx-font-smoothing: grayscale;
 }
 
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
 .bd {
     border: 1px solid #000;
 }
@@ -78,6 +88,14 @@
     font-weight: 900;
 }
 
+.flex {
+    display: flex;
+}
+
+.grid {
+    display: grid;
+}
+
 
 a {
     color: #646cff;
@@ -96,6 +114,11 @@ body {
     min-height: 100vh;
 
     font-size: 16px;
+}
+
+section {
+    display: flex;
+    flex-direction: column;
 }
 
 h1 {

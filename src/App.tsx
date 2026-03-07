@@ -1,8 +1,11 @@
 // import { useState } from 'react'
-import './App.css'
+import './styles/app.css'
 // import { Link } from 'react-router'
 
-import Icon from './components/Icons'
+// import Icon from './components/Icons'
+import Button from './components/controls/Button'
+
+
 
 function App() {
 
@@ -18,28 +21,78 @@ function App() {
                     <div className="section-header">
                         <p className="black">Projects</p>
 
-                        <div className="projects-buttons">
-                            <button>View all</button>
-                            <button>
-                                <Icon name='ArrowBottom' size={24} color='red'/>
-                            </button>
-                            <button></button>
+                        <div className="projects-buttons flex">
+                            <Button label="View all" />
+                            <Button icon='ArrowLeft' />
+                            <Button icon='ArrowRight' />
                         </div>
                     </div>
 
-                    <div className=""></div>
+                    <div className="section-content grid">
+                        <div className="project-card">
+                            <div className="project-image"></div>
+                            <p className="project-info black">Mont-Saint-Michel</p>
+                        </div>
+                        <div className="project-card">
+                            <div className="project-image"></div>
+                            <p className="project-info black">Boggle</p>
+                        </div>
+                        <div className="project-card">
+                            <div className="project-image"></div>
+                            <p className="project-info black">Vill'Inov</p>
+                        </div>
+                        <div className="project-card">
+                            <div className="project-image"></div>
+                            <p className="project-info black">Theseviz</p>
+                        </div>
+                    </div>
                 </section>
 
-                <p style={{ fontSize: '64px' }}>Lorem ipsum dolor sit amet consectetur adipisicing elit. Labore quos hic impedit architecto. Labore, fuga. Labore optio, rerum assumenda repellendus eos dignissimos ipsum alias animi officia ea fugiat iste! Molestiae!
-                    Autem voluptates facilis voluptate porro voluptatibus illum eligendi magnam. Libero molestiae blanditiis perspiciatis temporibus corporis vero numquam itaque dignissimos debitis soluta ut, commodi quis veritatis, tempore illo eius ipsum officiis.
-                    Atque perspiciatis esse vero repudiandae officia consectetur repellat rem aliquid, expedita distinctio, quas odio perferendis voluptatibus recusandae! Sint vero, quam dignissimos non doloribus quidem laboriosam dolor eum natus atque adipisci.
-                    Ut vero soluta esse quia nam veniam provident? At tempora quo accusamus laudantium, eum totam tenetur soluta. Officia nesciunt iure ratione beatae, veritatis ipsum rem mollitia officiis perferendis vitae quas?
-                    Amet, quaerat voluptatem. Distinctio pariatur quaerat officiis voluptatum culpa, non officia. Labore explicabo, nihil a aliquid repellendus sequi id ipsam nulla, est, illum amet vitae mollitia autem sapiente repudiandae quasi?
-                    Ea illo et, eveniet optio sapiente harum facilis explicabo dolor iure aliquid quos accusamus, asperiores corporis sequi blanditiis voluptatum nesciunt unde error consequuntur, reiciendis ducimus adipisci placeat. Aperiam, ab ad.
-                    Cum ut adipisci sequi, voluptate amet aspernatur nemo harum sunt laudantium alias ea provident magni a autem veniam id doloremque, expedita itaque nobis voluptas! Sed eius non repudiandae voluptas eligendi.
-                    Id sit, laborum animi officia dolor alias eos beatae cum nam, quia ea debitis! Odit, eos voluptas sunt cum, doloribus, id recusandae temporibus vitae in voluptatibus unde hic ullam dignissimos.
-                    Consectetur ratione, accusamus illum ullam, quis quos culpa iure, aperiam perspiciatis facere quia veniam necessitatibus aspernatur aliquam sed nostrum. Aliquid laborum officiis mollitia quis delectus dolorem cupiditate sunt, culpa iste.
-                    Voluptatibus possimus doloribus laudantium eligendi. Temporibus dolorem accusamus, nobis, perspiciatis quia error suscipit ratione repellendus nemo obcaecati, reiciendis a nostrum et distinctio nisi officiis! Veniam placeat saepe nostrum vitae esse!</p>
+
+                <section className='bd'>
+                    <div className="section-header">
+                        <p className="black">Career</p>
+                    </div>
+
+                    <div className="section-content grid">
+                        <div className="project-card">
+                            <div className="project-image"></div>
+                            <p className="project-info black">Mont-Saint-Michel</p>
+                        </div>
+                        <div className="project-card">
+                            <div className="project-image"></div>
+                            <p className="project-info black">Boggle</p>
+                        </div>
+                        <div className="project-card">
+                            <div className="project-image"></div>
+                            <p className="project-info black">Vill'Inov</p>
+                        </div>
+                        <div className="project-card">
+                            <div className="project-image"></div>
+                            <p className="project-info black">Theseviz</p>
+                        </div>
+                    </div>
+                </section>
+
+
+                <section className='bd'>
+                    <div className="section-header">
+                        <p className="black">Contact</p>
+                    </div>
+
+                    <div className="section-content flex">
+                        <div className="contact-group flex">
+                            <p className='contact-tip'>You can contact me by email. You can also download my resume underneath.</p>
+
+                            <div className="contact_buttons-container flex">
+                                <Button label="Send an email" variant='primary' size='large' icon='At' onClick={() => {
+                                    window.location.href = 'mailto:yael.coeffier@gmail.com';
+                                }} />
+                                <Button label="Resume" variant='secondary' size='large' icon='Download' onClick={() => window.open('/resume.pdf', '_blank')} />
+                            </div>
+                        </div>
+                    </div>
+                </section>
             </div>
         </>
     )
