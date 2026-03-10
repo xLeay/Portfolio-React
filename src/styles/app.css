@@ -1,10 +1,7 @@
 #root {
     width: 100%;
     height: 100%;
-    border: 1px solid #000;
-
-    padding-left: 5em;
-    padding-top: 160px;
+    /* border: 1px solid #000; */
 }
 
 .main {
@@ -12,7 +9,53 @@
     flex-direction: column;
     gap: 10em;
 
-    background: #b4313117;
+    padding-left: 5em;
+    padding-top: 160px;
+
+    /* background: #b4313117; */
+}
+
+nav {
+    position: sticky;
+    bottom: 100px;
+    justify-content: space-between;
+    align-items: center;
+
+    /* border: 2px solid red; */
+    margin-top: 10em;
+    padding-inline: 5em;
+
+    height: 100px;
+    background: transparent;
+
+    pointer-events: none;
+
+}
+
+.nav-left {
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+}
+
+.nav-center {
+    background: var(--background);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border-radius: var(--radius-full);
+    gap: var(--spacing-100);
+    padding: var(--spacing-100);
+
+    pointer-events: auto;
+}
+
+.nav-right {
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+
+    & button {
+        pointer-events: auto;
+    }
 }
 
 section {
@@ -36,12 +79,11 @@ section {
     gap: var(--spacing-100);
 }
 
-.section-content {
-
+.section-content.grid {
     grid-auto-flow: column;
     grid-auto-columns: calc((100% - 2rem) / 3.3);
     gap: var(--spacing-400);
-    overflow-x: auto;
+    overflow-x: hidden;
 }
 
 .project-card {
@@ -53,7 +95,7 @@ section {
 .project-image {
     width: 100%;
     aspect-ratio: 4 / 5;
-    background: #AC2424;
+    background: var(--background);
     border-radius: var(--radius-modal);
 }
 
@@ -61,6 +103,82 @@ section {
     font-size: 1.5em;
     text-transform: uppercase;
 }
+
+
+.embla {
+  overflow: hidden;
+}
+
+.embla__container {
+  display: flex;
+  gap: var(--spacing-400);
+}
+
+.embla__slide {
+  flex: 0 0 calc((100% - 2rem) / 3.3);
+}
+
+
+
+
+.career-content {
+    flex-direction: column;
+    gap: var(--spacing-0);
+}
+
+.timeline-container {
+    justify-content: center;
+    align-items: center;
+    width: 48px;
+    height: -webkit-fill-available;
+}
+
+.career-self {
+    align-items: center;
+    gap: var(--spacing-400);
+
+    & p.date,
+    & p.diploma,
+    & p.place {
+        font-size: 1.5em;
+    }
+
+    & p.school {
+        font-size: 2em;
+    }
+
+    & p.place {
+        color: var(--text-secondary);
+    }
+}
+
+.school-container {
+    flex-direction: column;
+    padding-block: var(--spacing-400);
+    gap: var(--spacing-400);
+}
+
+.school-info {
+    flex-direction: column;
+    gap: var(--spacing-100);
+}
+
+.school-group {
+    align-items: center;
+    gap: var(--spacing-200);
+}
+
+.school-img {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: min-content;
+    height: min-content;
+
+    pointer-events: none;
+    user-select: none;
+}
+
 
 
 .contact-group {
@@ -74,4 +192,17 @@ section {
 
 .contact_buttons-container {
     gap: var(--spacing-400);
+}
+
+
+footer {
+    background: var(--hover2);
+    padding-inline: 5em;
+    padding-block: var(--spacing-400);
+
+    margin-top: var(--spacing-1000);
+
+    & p {
+        font-size: 1.5em;
+    }
 }

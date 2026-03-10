@@ -1,0 +1,19 @@
+
+.card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: fit-content;
+    background: var(--background);
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius-card);
+
+    cursor: pointer;
+
+    transition: all 0.1s ease;
+
+    &:hover {
+        background: var(--hover2);
+    }
+}

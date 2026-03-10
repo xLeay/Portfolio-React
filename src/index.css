@@ -16,8 +16,8 @@
     --background: #FFFFFF;
     --button: #111111;
 
-    --hover: #333333;
-    --hover2: #AAAAAA;
+    --hover: #555555;
+    --hover2: #c0c0c0;
 
     --text-primary: #111111;
     --text-secondary: #777777;
@@ -36,9 +36,12 @@
 
     --radius-none: 0px;
     --radius-default: 8px;
-    --radius-card: 12px;
-    --radius-modal: 16px;
+    --radius-card: 16px;
+    --radius-modal: 24px;
     --radius-full: 9999px;
+
+    --yellow: #FFCA73;
+    --purple: #8F4EFF;
 
 
     font-family: "Satoshi", Helvetica, Arial, sans-serif;

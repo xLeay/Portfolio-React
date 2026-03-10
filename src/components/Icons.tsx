@@ -4,14 +4,25 @@ import ArrowRight from "../icons/arrowRight_stroke_rounded.svg?react";
 import ArrowTop from "../icons/arrowTop_stroke_rounded.svg?react";
 import At from "../icons/at_stroke_rounded.svg?react";
 import Download from "../icons/download_stroke_rounded.svg?react";
+import Commit from "../icons/commit.svg?react";
+import Timeline from "../icons/timeline.svg?react";
+import Object from "../icons/object.svg?react";
+import LightMode from "../icons/light_mode.svg?react";
+import DarkMode from "../icons/dark_mode.svg?react";
+
 
 const icons = {
-    ArrowBottom: ArrowBottom,
-    ArrowLeft: ArrowLeft,
-    ArrowRight: ArrowRight,
-    ArrowTop: ArrowTop,
-    At: At,
-    Download: Download,
+    ArrowBottom,
+    ArrowLeft,
+    ArrowRight,
+    ArrowTop,
+    At,
+    Download,
+    Commit,
+    Timeline,
+    Object,
+    LightMode,
+    DarkMode
 };
 
 type IconName = keyof typeof icons;

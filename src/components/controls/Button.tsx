@@ -1,9 +1,9 @@
 import React from "react";
-import '/src/styles/button.css';
+import styles from './Button.module.css';
 import Icon from '../Icons'
 
-type ButtonVariant = "primary" | "secondary";
-type ButtonSize = "small" | "default" | "large";
+type ButtonVariant = "primary" | "secondary" | "nav" | "navSelected";
+type ButtonSize = "small" | "default" | "navigation" | "large";
 type IconPosition = "left" | "right";
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -35,26 +35,40 @@ const Button: React.FC<ButtonProps> = ({
     const noTextStyle =
         !label ? { padding: "4px" } : {};
 
-    const sizeButtonStyles =
-        size === "small" ? "regular" :
-        size === "default" ? "regular" :
-        size === "large" ? "bold"
-        : "";
+    const sizeButtonStyles = {
+        small: "regular",
+        default: "regular",
+        navigation: "medium",
+        large: "bold",
+    } as const;
+
+    const weight = sizeButtonStyles[size];
 
     const iconSizeValue =
         size === "small" ? 16 :
         size === "default" ? 24 :
+        size === "navigation" ? 24 :
         size === "large" ? 48
         : iconSize;
 
-    const iconColorValue = 
-        variant === "primary" ? "#FFFFFF" : 
-        variant === "secondary" ? "#111111"
-        : iconColor;
+    const iconColorValue =
+        iconColor ??
+        (variant === "primary" ? "#FFFFFF" :
+        variant === "secondary" ? "#111111" :
+        variant === "nav" ? "#111111" :
+        variant === "navSelected" ? "var(--primary)" :
+        undefined);
 
+
+    console.log({
+        variant,
+        size,
+        weight,
+        styles
+    });
     return (
         <button
-            className={`button ${variant} ${size} ${sizeButtonStyles}`}
+            className={`${styles[variant]} ${styles[size]} ${weight}`}
             disabled={isDisabled}
             style={{
                 flexDirection: iconPosition === "right" ? "row" : "row-reverse",

@@ -1,0 +1,5 @@
+
+.timelineBar {
+    background: var(--stroke);
+    border-radius: var(--radius-full);
+}
