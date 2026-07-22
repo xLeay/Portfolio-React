@@ -36,6 +36,21 @@ nav {
     align-items: center;
     justify-content: flex-start;
     width: 100%;
+
+    & a {
+
+        display: flex;
+        border-radius: calc(50px * 0.5);
+        padding-block: var(--spacing-100);
+        padding-inline: var(--spacing-200);
+        pointer-events: auto;
+
+        transition: background 0.1s ease;
+
+        &:hover {
+            background: var(--hover2);
+        }
+    }
 }
 
 .nav-center {
@@ -106,16 +121,16 @@ section {
 
 
 .embla {
-  overflow: hidden;
+    overflow: hidden;
 }
 
 .embla__container {
-  display: flex;
-  gap: var(--spacing-400);
+    display: flex;
+    gap: var(--spacing-400);
 }
 
 .embla__slide {
-  flex: 0 0 calc((100% - 2rem) / 3.3);
+    flex: 0 0 calc((100% - 2rem) / 3.3);
 }
 
 

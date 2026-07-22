@@ -11,6 +11,7 @@ interface CardProps {
     width?: string;
     aspectRatio?: string;
     children: React.ReactNode;
+    overflow?: string;
 }
 
 const Card: React.FC<CardProps> = ({
@@ -22,9 +23,10 @@ const Card: React.FC<CardProps> = ({
     width,
     aspectRatio,
     children,
+    overflow,
 }) => {
     return (
-        <div 
+        <div
             className={styles.card}
             onClick={onClick}
             style={{
@@ -34,6 +36,7 @@ const Card: React.FC<CardProps> = ({
                 height,
                 width,
                 aspectRatio,
+                overflow,
             }}>
             {children}
         </div>

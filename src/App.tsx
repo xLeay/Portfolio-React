@@ -1,13 +1,13 @@
-import { useEffect, useState } from "react";
-import './styles/app.css'
-import { useNavigate } from 'react-router'
 import useEmblaCarousel from "embla-carousel-react";
+import { useEffect, useState } from "react";
+import { useNavigate } from 'react-router';
+import './styles/app.css';
 
-import Icon from './components/Icons'
-import Button from './components/controls/Button'
-import TimelineBar from './components/display/TimelineBar'
-import Circle from './components/display/Circle'
-import Card from './components/display/Card'
+import Icon from './components/Icons';
+import Button from './components/controls/Button';
+import Card from './components/display/Card';
+import Circle from './components/display/Circle';
+import TimelineBar from './components/display/TimelineBar';
 
 
 // function Projects() {
@@ -56,20 +56,21 @@ function Projects() {
     const [emblaRef] = useEmblaCarousel({ align: "start" });
 
     const projects = [
-        { id: 1, title: "Mont-Saint-Michel", url: "https://via.placeholder.com/150" },
-        { id: 2, title: "Boggle", url: "https://via.placeholder.com/150" },
-        { id: 3, title: "Vill'Inov", url: "https://via.placeholder.com/150" },
-        { id: 4, title: "Theseviz", url: "https://via.placeholder.com/150" },
+        { id: 1, title: "Trocle", url: `https://placehold.net/1.png` },
+        { id: 2, title: "Mont-Saint-Michel", url: `https://placehold.net/2.png` },
+        { id: 3, title: "Boggle", url: `https://placehold.net/3.png` },
+        { id: 4, title: "Vill'Inov", url: `https://placehold.net/4.png` },
+        { id: 5, title: "Theseviz", url: `https://placehold.net/5.png` },
     ];
 
     return (
-        <div className="embla" style={{userSelect: "none"}} ref={emblaRef}>
+        <div className="embla" style={{ userSelect: "none" }} ref={emblaRef}>
             <div className="embla__container">
                 {projects.map((p) => (
                     <div className="embla__slide project-card" key={p.id}>
                         <div className="project-image">
-                            <Card aspectRatio="4 / 5" width="auto">
-                                <img src={p.url} alt={p.title} />
+                            <Card aspectRatio="4 / 5" width="auto" overflow="hidden">
+                                <img src={p.url} alt={p.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                             </Card>
                         </div>
                         <p className="project-info black">{p.title}</p>
@@ -91,7 +92,7 @@ function App() {
         }
     };
 
-    const sections = ['projects', 'career', 'contact'];
+    const sections = ['main', 'projects', 'career', 'contact'];
     const [selectedSection, setSelectedSection] = useState('projects');
 
 
@@ -138,7 +139,7 @@ function App() {
 
     return (
         <>
-            <div className="main">
+            <div className="main" id="main">
                 <h1>
                     My name is Yaël, a french <span className="bold">web</span> and <br />
                     <span className="bold">mobile developper</span>
@@ -271,7 +272,9 @@ function App() {
 
             <nav className='flex'>
                 <div className="nav-left flex">
-                    <img src="/src/assets/logo.svg" alt="Logo" />
+                    <a href="/" onClick={(e) => { e.preventDefault(); scrollToSection('main'); }}>
+                        <img src="/src/assets/logo.svg" width={32} alt="Logo" />
+                    </a>
                 </div>
                 <div className="nav-center flex">
                     <Button label="Projects" size='navigation' iconPosition='left' icon='Object' variant={selectedSection === 'projects' ? 'navSelected' : 'nav'} onClick={() => scrollToSection('projects')} />
