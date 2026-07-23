@@ -1,6 +1,6 @@
 import useEmblaCarousel from "embla-carousel-react";
 import { useEffect, useState } from "react";
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import './styles/app.css';
 
 import Icon from './components/Icons';
@@ -9,58 +9,15 @@ import Card from './components/display/Card';
 import Circle from './components/display/Circle';
 import TimelineBar from './components/display/TimelineBar';
 
-
-// function Projects() {
-//     const [emblaRef] = useEmblaCarousel({ align: "end" })
-
-//     const projects = [
-//         {
-//             id: 1,
-//             title: "Mont-Saint-Michel",
-//             url: "https://via.placeholder.com/150",
-//         },
-//         {
-//             id: 2,
-//             title: "Boggle",
-//             url: "https://via.placeholder.com/150",
-//         },
-//         {
-//             id: 3,
-//             title: "Vill'Inov",
-//             url: "https://via.placeholder.com/150",
-//         },
-//         {
-//             id: 4,
-//             title: "Theseviz",
-//             url: "https://via.placeholder.com/150",
-//         },
-//     ]
-
-//     return (
-//         <div className="section-content grid" ref={emblaRef}>
-//             {projects.map(p => (
-//                 <div className="project-card" key={p.id}>
-//                     <div className="project-image">
-//                         <Card>
-//                             <img src={p.url} alt={p.title} />
-//                         </Card>
-//                     </div>
-//                     <p className="project-info black">{p.title}</p>
-//                 </div>
-//             ))}
-//         </div>
-//     )
-// }
-
 function Projects() {
     const [emblaRef] = useEmblaCarousel({ align: "start" });
 
     const projects = [
-        { id: 1, title: "Trocle", url: `https://placehold.net/1.png` },
-        { id: 2, title: "Mont-Saint-Michel", url: `https://placehold.net/2.png` },
-        { id: 3, title: "Boggle", url: `https://placehold.net/3.png` },
-        { id: 4, title: "Vill'Inov", url: `https://placehold.net/4.png` },
-        { id: 5, title: "Theseviz", url: `https://placehold.net/5.png` },
+        { id: 1, title: "Trocle", url: `/trocle/trocle_cover.png`, navigateTo: "/trocle" },
+        { id: 2, title: "Mont-Saint-Michel", url: `/mont-saint-michel/mont-saint-michel_cover.png`, navigateTo: "/mont-saint-michel" },
+        { id: 3, title: "Boggle", url: `/boggle/boggle_cover.png`, navigateTo: "/boggle" },
+        { id: 4, title: "Vill'Inov", url: `/vill-innov/vill-innov_cover.png`, navigateTo: "/vill-innov" },
+        { id: 5, title: "Thesesviz", url: `/thesesviz/thesesviz_cover.png`, navigateTo: "/thesesviz" },
     ];
 
     return (
@@ -69,9 +26,11 @@ function Projects() {
                 {projects.map((p) => (
                     <div className="embla__slide project-card" key={p.id}>
                         <div className="project-image">
-                            <Card aspectRatio="4 / 5" width="auto" overflow="hidden">
-                                <img src={p.url} alt={p.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                            </Card>
+                            <Link to={"/projects/" + p.navigateTo}>
+                                <Card aspectRatio="4 / 5" width="auto" overflow="hidden" >
+                                    <img src={p.url} alt={p.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                                </Card>
+                            </Link>
                         </div>
                         <p className="project-info black">{p.title}</p>
                     </div>
@@ -263,7 +222,7 @@ function App() {
                                 <Button label="Send an email" variant='primary' size='large' icon='At' onClick={() => {
                                     window.location.href = 'mailto:yael.coeffier@gmail.com';
                                 }} />
-                                <Button label="Resume" variant='secondary' size='large' icon='Download' onClick={() => window.open('/src/pdf/CV_Yaël_COËFFIER.pdf', '_blank')} />
+                                <Button label="Resume" variant='secondary' size='large' icon='Download' onClick={() => window.open('/CV_Yaël_COËFFIER.pdf', '_blank')} />
                             </div>
                         </div>
                     </div>
