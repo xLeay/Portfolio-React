@@ -16,7 +16,7 @@ function Projects() {
         { id: 1, title: "Trocle", url: `/trocle/trocle_cover.png`, navigateTo: "/trocle" },
         { id: 2, title: "Mont-Saint-Michel", url: `/mont-saint-michel/mont-saint-michel_cover.png`, navigateTo: "/mont-saint-michel" },
         { id: 3, title: "Boggle", url: `/boggle/boggle_cover.png`, navigateTo: "/boggle" },
-        { id: 4, title: "Vill'Inov", url: `/vill-innov/vill-innov_cover.png`, navigateTo: "/vill-innov" },
+        { id: 4, title: "Vill'Innov", url: `/vill-innov/vill-innov_cover.png`, navigateTo: "/vill-innov" },
         { id: 5, title: "Thesesviz", url: `/thesesviz/thesesviz_cover.png`, navigateTo: "/thesesviz" },
     ];
 
@@ -110,6 +110,7 @@ function App() {
 
                         <div className="projects-buttons flex">
                             <Button label="View all" onClick={() => navigate('/projects')} />
+                            {/* <Button label="Scroll next" onClick={() => scrollToNextProject()} icon='Next' /> */}
                         </div>
                     </div>
 
